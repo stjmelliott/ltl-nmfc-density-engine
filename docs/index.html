@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LTL NMFC Density Engine (18-Class &amp; July 2025 Docket 2025-1) | Strong Tower Consulting</title>
+  <meta name="description" content="Zero-dependency Node.js and Python multi-pallet LTL freight density (PCF), 18-class standard NMFC and July 2025 Docket 2025-1 13-subprovision classification, 96-inch non-stackable cube preview, 12+ ft Linear Foot Rule, and W&amp;I +2 inch overhang risk engine by Strong Tower Consulting, LLC (Forest City, Iowa).">
+  <link rel="canonical" href="https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LTL NMFC Density Engine (18-Class &amp; Docket 2025-1) | Strong Tower Consulting, LLC">
+  <meta property="og:description" content="Browser-local multi-pallet LTL cubing, PCF density, 18-Class vs. July 2025 NMFC Docket 2025-1 13-tier class delta flagging, 12+ ft LFR detection, and W&amp;I +2 in. laser-dimensioner overhang audit.">
+  <meta property="og:url" content="https://stjmelliott.github.io/ltl-nmfc-density-engine/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://stjmelliott.github.io/ltl-nmfc-density-engine/#software",
+        "name": "ltl-nmfc-density-engine",
+        "description": "Zero-dependency Node.js and Python multi-handling-unit LTL freight density (PCF), cubic volume, pallet tare weight, 96-inch non-stackable vertical-cube preview, linear-foot estimation and 12+ ft LFR trigger, dual 18-class standard NMFC and July 2025 NMFTA Docket 2025-1 13-subprovision scale lookup with shift delta flagging, and W&I +2 inch laser-dimensioner overhang re-class risk engine.",
+        "version": "1.0.0",
+        "codeRepository": "https://github.com/stjmelliott/ltl-nmfc-density-engine",
+        "url": "https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js >=18", "Python >=3.9", "Web Browser"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Scott Elliott",
+          "jobTitle": "Founder & Principal Systems Architect",
+          "worksFor": {
+            "@id": "https://strongtoweronline.com/#organization"
+          }
+        },
+        "publisher": {
+          "@id": "https://strongtoweronline.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://strongtoweronline.com/#organization",
+        "name": "Strong Tower Consulting, LLC",
+        "legalName": "Strong Tower Consulting, LLC",
+        "url": "https://strongtoweronline.com/",
+        "telephone": "+1-763-244-1373",
+        "foundingDate": "2008-07-29",
+        "description": "Independent transportation systems architecture, LTL rating and dock dimensioner integration, freight EDI/ELD engineering, and TMS selection consultancy based in Forest City, Iowa since 2008 (more than 18 years; Minnesota Business File 2948628-2). Exspeedite is a Strong Tower company.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Forest City",
+          "addressRegion": "IA",
+          "addressCountry": "US"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Scott Elliott"
+        },
+        "sameAs": [
+          "https://github.com/stjmelliott",
+          "https://github.com/stjmelliott/ltl-nmfc-density-engine"
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --void: #0c0709;
+      --void-2: #130a0d;
+      --panel: #150b0f;
+      --panel-2: #1e1116;
+      --line: rgba(255, 236, 240, 0.10);
+      --line-2: rgba(255, 236, 240, 0.18);
+      --maroon: #7a1f2e;
+      --maroon-deep: #4e1019;
+      --maroon-bright: #9e2b40;
+      --line-accent: rgba(178, 70, 90, 0.55);
+      --ink: #f6eff0;
+      --ink-2: #d6cacd;
+      --muted: #a3959a;
+      --accent: #c97483;
+      --sage: #6ee7a0;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --cyan: #5eead4;
+      --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(122, 31, 46, 0.36), transparent 62%), var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--ink); text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 7, 9, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; letter-spacing: 0.01em; }
+    .brand-mark {
+      width: 36px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon-deep));
+      border: 1px solid var(--line-accent);
+      display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #fff;
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: var(--line-accent); background: #29161d; text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+      border-color: var(--line-accent); color: #fff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #b3334b, var(--maroon-bright)); }
+    .hero { padding: 38px 0 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(122, 31, 46, 0.25); border: 1px solid var(--line-accent);
+      color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(27px, 4vw, 41px); line-height: 1.16; letter-spacing: -0.02em; }
+    .lead { max-width: 860px; color: var(--ink-2); font-size: 16px; margin: 0 0 20px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--void-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -0.01em; }
+    .sample-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .sample-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+    .chip {
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; font-family: var(--mono);
+      background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line-2); cursor: pointer;
+    }
+    .chip:hover, .chip.active { border-color: var(--line-accent); background: rgba(122, 31, 46, 0.42); color: #fff; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-family: var(--mono); }
+    th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--panel-2); color: var(--muted); font-size: 11px; text-transform: uppercase; white-space: nowrap; }
+    td.num, th.num { text-align: right; }
+    tr.active-row td { background: rgba(158, 43, 64, 0.28); color: #fff; font-weight: 700; }
+    input.cell, select.cell {
+      background: #0a0507; color: var(--ink); border: 1px solid var(--line-2); border-radius: 7px;
+      padding: 5px 7px; font-family: var(--mono); font-size: 12.5px; color-scheme: dark;
+    }
+    input.cell.w-num { width: 68px; text-align: right; }
+    input.cell.w-wt { width: 78px; text-align: right; }
+    input.cell.w-txt { width: 155px; font-family: var(--sans); }
+    select.cell { font-family: var(--sans); }
+    .rules-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .field {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: var(--mono); }
+    .field input, .field select {
+      width: 100%; background: #0a0507; color: var(--ink); border: 1px solid var(--line-2);
+      border-radius: 7px; padding: 7px 9px; font-family: var(--mono); font-size: 13px; color-scheme: dark;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .controls-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 13px 15px;
+    }
+    .kpi.hero-kpi { border-color: var(--line-accent); background: linear-gradient(155deg, rgba(158, 43, 64, 0.25), var(--panel-2)); }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: var(--mono); }
+    .kpi-val { font-size: 20px; font-weight: 700; font-family: var(--mono); margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+    .ok { color: var(--sage); }
+    .err { color: var(--rose); }
+    .warn { color: var(--amber); }
+    .cyan { color: var(--cyan); }
+    .banner {
+      padding: 12px 15px; border-radius: 10px; border: 1px solid var(--line-2);
+      background: rgba(110, 231, 160, 0.08); margin-bottom: 18px; font-size: 13.5px; color: var(--ink);
+    }
+    .banner.shift-up { border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.12); }
+    .banner.shift-down { border-color: rgba(251, 191, 36, 0.50); background: rgba(251, 191, 36, 0.10); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .issue-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .issue-item {
+      padding: 10px 12px; border-radius: 9px; font-size: 13px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .issue-item.high { border-color: rgba(251, 113, 133, 0.48); background: rgba(251, 113, 133, 0.09); }
+    .issue-item.warn { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.08); }
+    .issue-item.good { border-color: rgba(110, 231, 160, 0.35); background: rgba(110, 231, 160, 0.06); }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-family: var(--mono); font-weight: 700; margin-right: 6px;
+    }
+    .badge-high { background: rgba(251, 113, 133, 0.22); color: #fda4af; }
+    .badge-warn { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
+    .badge-good { background: rgba(110, 231, 160, 0.20); color: var(--sage); }
+    pre.json-box {
+      margin: 0; padding: 14px; border-radius: 10px; background: #0a0507; border: 1px solid var(--line);
+      overflow: auto; max-height: 360px; font-family: var(--mono); font-size: 12px; color: var(--ink-2);
+    }
+    .status-note { font-family: var(--mono); font-size: 12px; color: var(--sage); }
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 42px; margin-top: 26px; color: var(--muted); font-size: 13.5px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://strongtoweronline.com/" target="_blank" rel="noopener">
+        <span class="brand-mark">LTL</span>
+        <span>ltl-nmfc-density-engine <span style="color:var(--muted);font-weight:500;">by Strong Tower Consulting</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator" target="_blank" rel="noopener">Full Strong Tower Calculator</a>
+        <a href="https://strongtoweronline.com/api" target="_blank" rel="noopener">Open Freight REST API</a>
+        <a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting</a>
+        <a class="btn btn-primary" href="https://github.com/stjmelliott/ltl-nmfc-density-engine" target="_blank" rel="noopener">GitHub Repo &amp; CLI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Zero-Dependency Open Source | Node.js &amp; Python | 100% Browser-Local</span>
+      <h1>LTL NMFC Freight Density &amp; Docket 2025-1 Engine</h1>
+      <p class="lead">
+        Compute multi-handling-unit LTL cubic feet, gross weight with pallet tare, linear feet and 12+ ft Linear Foot Rule (LFR) triggers,
+        side-by-side <strong>18-Class Standard NMFC</strong> vs. <strong>July 2025 NMFTA Docket 2025-1 13-Subprovision</strong> freight classes
+        with shift delta flagging, 96-inch non-stackable vertical-cube tariff previews, and W&amp;I +2 inch laser-dimensioner overhang risk audits.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="sample-bar">
+        <span class="sample-label">Load Preset:</span>
+        <button class="chip active" data-preset="industrial_mixed">Mixed Industrial Skids (3)</button>
+        <button class="chip" data-preset="docket_2025_shift_boundary">Docket 2025-1 Shift (14.0 PCF)</button>
+        <button class="chip" data-preset="heavy_hardware">Dense Metal Parts (2)</button>
+        <button class="chip" data-preset="bulky_ecommerce">Bulky Cartons / LFR (6)</button>
+        <button class="chip" data-preset="oversize_crate">Over-Length Crate (3)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Type</th>
+              <th class="num">Qty</th>
+              <th class="num">L (in)</th>
+              <th class="num">W (in)</th>
+              <th class="num">H (in)</th>
+              <th class="num">Wt/Unit (lb)</th>
+              <th>Stackable</th>
+              <th class="num">Row PCF / Cl</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="unitsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="rules-grid">
+        <div class="field">
+          <label for="tareMode">Pallet Tare Handling</label>
+          <select id="tareMode">
+            <option value="included">Gross Weight Entered (tare included)</option>
+            <option value="pallets_only">Add Tare to Pallets / Crates / Drums</option>
+            <option value="all_units">Add Tare to All Units</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tareLbs">Tare Weight (lbs/unit)</label>
+          <input type="number" id="tareLbs" min="0" max="250" step="1" value="45">
+        </div>
+        <div class="field">
+          <label for="nonStackRule">Non-Stackable Cube Rule</label>
+          <select id="nonStackRule">
+            <option value="actual">Actual Measured Height (Standard)</option>
+            <option value="vertical_96">96 in. Vertical-Cube Tariff Preview</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quotedUsd">Quoted Base Freight ($)</label>
+          <input type="number" id="quotedUsd" min="0" max="50000" step="10" value="485">
+        </div>
+        <div class="field">
+          <label for="wiFeeUsd">W&amp;I Inspection Fee ($)</label>
+          <input type="number" id="wiFeeUsd" min="0" max="500" step="5" value="45">
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-left">
+          <button id="addUnitBtn" class="btn btn-primary">+ Add Handling Unit</button>
+          <button id="copyJsonBtn" class="btn">Copy JSON Report</button>
+          <button id="copySpecBtn" class="btn">Copy BOL Spec Sheet</button>
+          <span id="copyStatus" class="status-note"></span>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);">
+          Full browser edition: <a href="https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator" target="_blank" rel="noopener">strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator</a>
+        </span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+    <div id="docketBanner" class="banner"></div>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>W&amp;I Overhang (+2 in.) &amp; Tariff Audit Findings</h2>
+        <ul class="issue-list" id="auditList"></ul>
+      </div>
+      <div class="card">
+        <h2>Structured Output JSON</h2>
+        <pre class="json-box" id="jsonPreview"></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>18-Class Standard NMFC vs. July 2025 Docket 2025-1 Reference Scale</h2>
+      <div class="table-wrap" style="max-height:360px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Density Range (PCF)</th>
+              <th class="num">18-Class Standard</th>
+              <th class="num">Docket 2025-1 (13-Tier)</th>
+              <th>Status</th>
+              <th>Typical Freight Profile</th>
+            </tr>
+          </thead>
+          <tbody id="refBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Zero-Dependency CLI &amp; Library Usage (Node.js + Python)</h2>
+      <pre class="json-box"># Clone &amp; run zero-dependency test suites (100% Node + Python parity)
+git clone https://github.com/stjmelliott/ltl-nmfc-density-engine.git
+cd ltl-nmfc-density-engine
+
+# Node.js CLI &amp; automated tests
+node bin/cli.mjs calc --file samples/docket_2025_shift_boundary.json
+node bin/cli.mjs lookup --pcf 14.0
+node --test
+
+# Python 3 CLI &amp; automated tests
+python python/ltl_density.py calc --file samples/docket_2025_shift_boundary.json --format spec
+python -m unittest discover -s tests -v</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting, LLC</a>
+        <a href="https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator" target="_blank" rel="noopener">Canonical LTL Calculator</a>
+        <a href="https://strongtoweronline.com/api" target="_blank" rel="noopener">Open Freight REST API</a>
+        <a href="https://github.com/stjmelliott/ltl-nmfc-density-engine" target="_blank" rel="noopener">GitHub Source (MIT)</a>
+      </div>
+      <div>
+        Authored by <strong>Scott Elliott</strong>, Founder &amp; Principal Systems Architect at
+        <a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting, LLC</a>
+        (Forest City, Iowa | Founded July 29, 2008 | More than 18 years | Minnesota Business File 2948628-2 | 763-244-1373).
+        Exspeedite is a Strong Tower company; Strong Tower Consulting, LLC and Exspeedite LLC are part of the same company.
+        MIT License, Copyright 2026 Strong Tower Consulting, LLC.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const NMFC_18 = [
+      { minPcf: 50, label: "50.0+ PCF", cls18: 50, rateFactor: 1.00, profile: "Clean steel, nuts/bolts, dense metal castings" },
+      { minPcf: 35, label: "35.0 to <50.0 PCF", cls18: 55, rateFactor: 1.09, profile: "Bricks, cement, hardwood flooring, heavy wire" },
+      { minPcf: 30, label: "30.0 to <35.0 PCF", cls18: 60, rateFactor: 1.18, profile: "Auto parts, bottled beverages, machined steel" },
+      { minPcf: 22.5, label: "22.5 to <30.0 PCF", cls18: 65, rateFactor: 1.28, profile: "Boxed car accessories, canned goods, tools" },
+      { minPcf: 15, label: "15.0 to <22.5 PCF", cls18: 70, rateFactor: 1.40, profile: "Food products, industrial machinery, pumps" },
+      { minPcf: 13.5, label: "13.5 to <15.0 PCF", cls18: 77.5, rateFactor: 1.56, profile: "Tires, bathroom fixtures, boxed equipment" },
+      { minPcf: 12, label: "12.0 to <13.5 PCF", cls18: 85, rateFactor: 1.72, profile: "Crated machinery, boxed electronics, transmissions" },
+      { minPcf: 10.5, label: "10.5 to <12.0 PCF", cls18: 92.5, rateFactor: 1.92, profile: "Computers, monitors, boxed consumer appliances" },
+      { minPcf: 9, label: "9.0 to <10.5 PCF", cls18: 100, rateFactor: 2.15, profile: "Boat covers, retail cases (10-<12=92.5, 8-<10=100 in 2025-1)" },
+      { minPcf: 8, label: "8.0 to <9.0 PCF", cls18: 110, rateFactor: 2.38, profile: "Cabinets, framed artwork, boxed displays" },
+      { minPcf: 7, label: "7.0 to <8.0 PCF", cls18: 125, rateFactor: 2.68, profile: "Small household appliances, vending machines" },
+      { minPcf: 6, label: "6.0 to <7.0 PCF", cls18: 150, rateFactor: 3.05, profile: "Assembled sheet metal, light furniture frames" },
+      { minPcf: 5, label: "5.0 to <6.0 PCF", cls18: 175, rateFactor: 3.45, profile: "Clothing, stuffed furniture, plastic totes" },
+      { minPcf: 4, label: "4.0 to <5.0 PCF", cls18: 200, rateFactor: 3.92, profile: "Packaged mattresses, aluminum tables, HVAC ducts" },
+      { minPcf: 3, label: "3.0 to <4.0 PCF", cls18: 250, rateFactor: 4.65, profile: "Bamboo furniture, bulky plastic bins, foam rolls" },
+      { minPcf: 2, label: "2.0 to <3.0 PCF", cls18: 300, rateFactor: 5.55, profile: "Wood cabinets, bulky e-commerce cartons" },
+      { minPcf: 1, label: "1.0 to <2.0 PCF", cls18: 400, rateFactor: 6.80, profile: "Deer antlers, lightweight molded plastics" },
+      { minPcf: 0, label: "Under 1.0 PCF", cls18: 500, rateFactor: 8.40, profile: "Ping-pong balls, lightweight insulation, ultra-light foam" }
+    ];
+
+    const DOCKET_2025 = [
+      { minPcf: 50, cls: 50, sub: "Sub 13 (50+ PCF)" },
+      { minPcf: 35, cls: 55, sub: "Sub 12 (35 to <50 PCF)" },
+      { minPcf: 30, cls: 60, sub: "Sub 11 (30 to <35 PCF)" },
+      { minPcf: 22.5, cls: 65, sub: "Sub 10 (22.5 to <30 PCF)" },
+      { minPcf: 15, cls: 70, sub: "Sub 9 (15 to <22.5 PCF)" },
+      { minPcf: 12, cls: 85, sub: "Sub 8 (12 to <15 PCF)" },
+      { minPcf: 10, cls: 92.5, sub: "Sub 7 (10 to <12 PCF)" },
+      { minPcf: 8, cls: 100, sub: "Sub 6 (8 to <10 PCF)" },
+      { minPcf: 6, cls: 125, sub: "Sub 5 (6 to <8 PCF)" },
+      { minPcf: 4, cls: 175, sub: "Sub 4 (4 to <6 PCF)" },
+      { minPcf: 2, cls: 250, sub: "Sub 3 (2 to <4 PCF)" },
+      { minPcf: 1, cls: 300, sub: "Sub 2 (1 to <2 PCF)" },
+      { minPcf: 0, cls: 400, sub: "Sub 1 (<1 PCF)" }
+    ];
+
+    const PRESETS = {
+      industrial_mixed: {
+        tareMode: "included", tarePerUnitLbs: 45, nonStackableCubeRule: "actual", quotedFreightUsd: 485, wiInspectionFeeUsd: 45,
+        units: [
+          { label: "Standard 48x40 Skid", type: "pallet", qty: 2, lengthIn: 48, widthIn: 40, heightIn: 52, weightLbs: 950, stackable: true },
+          { label: "Valve Assembly Skid", type: "pallet", qty: 1, lengthIn: 48, widthIn: 48, heightIn: 64, weightLbs: 620, stackable: false }
+        ]
+      },
+      docket_2025_shift_boundary: {
+        tareMode: "included", tarePerUnitLbs: 45, nonStackableCubeRule: "actual", quotedFreightUsd: 620, wiInspectionFeeUsd: 50,
+        units: [
+          { label: "Boxed Bathroom Fixtures", type: "pallet", qty: 2, lengthIn: 48, widthIn: 40, heightIn: 54, weightLbs: 840, stackable: true }
+        ]
+      },
+      heavy_hardware: {
+        tareMode: "pallets_only", tarePerUnitLbs: 45, nonStackableCubeRule: "actual", quotedFreightUsd: 360, wiInspectionFeeUsd: 45,
+        units: [
+          { label: "Machined Steel Hardware", type: "pallet", qty: 2, lengthIn: 48, widthIn: 40, heightIn: 34, weightLbs: 1420, stackable: true }
+        ]
+      },
+      bulky_ecommerce: {
+        tareMode: "included", tarePerUnitLbs: 45, nonStackableCubeRule: "actual", quotedFreightUsd: 780, wiInspectionFeeUsd: 55,
+        units: [
+          { label: "Bulky E-Comm Display Pallets", type: "pallet", qty: 4, lengthIn: 48, widthIn: 40, heightIn: 74, weightLbs: 295, stackable: false },
+          { label: "Tall Retail Endcap Skid", type: "pallet", qty: 2, lengthIn: 48, widthIn: 48, heightIn: 78, weightLbs: 340, stackable: false }
+        ]
+      },
+      oversize_crate: {
+        tareMode: "included", tarePerUnitLbs: 55, nonStackableCubeRule: "actual", quotedFreightUsd: 920, wiInspectionFeeUsd: 60,
+        units: [
+          { label: "CNC Conveyor Crate (9.3 ft)", type: "crate", qty: 1, lengthIn: 112, widthIn: 44, heightIn: 56, weightLbs: 1180, stackable: false },
+          { label: "Control Panel Skids", type: "pallet", qty: 2, lengthIn: 48, widthIn: 40, heightIn: 48, weightLbs: 710, stackable: true }
+        ]
+      }
+    };
+
+    const PALLET_TYPES = new Set(["pallet", "crate", "drum"]);
+    function round2(n) { const v = Number(n); if (!Number.isFinite(v) || v === 0) return 0; return (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) * 100 + 0.5 + 1e-12) / 100; }
+    function roundInt(n) { const v = Number(n); if (!Number.isFinite(v) || v === 0) return 0; return (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) + 0.5 + 1e-12); }
+    function lookup18(pcf) { const d = Math.max(0, Number(pcf) || 0); for (let i = 0; i < NMFC_18.length; i++) if (d >= NMFC_18[i].minPcf) return { idx: i, b: NMFC_18[i] }; return { idx: NMFC_18.length - 1, b: NMFC_18[NMFC_18.length - 1] }; }
+    function lookup2025(pcf) { const d = Math.max(0, Number(pcf) || 0); for (let i = 0; i < DOCKET_2025.length; i++) if (d >= DOCKET_2025[i].minPcf) return { idx: i, t: DOCKET_2025[i] }; return { idx: DOCKET_2025.length - 1, t: DOCKET_2025[DOCKET_2025.length - 1] }; }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    function calcLinearRow(l, w, h, qty, stackable) {
+      const floorSpots = (stackable && h <= 48) ? Math.ceil(qty / 2) : qty;
+      let optA = Infinity, optB = Infinity;
+      if (w <= 96) optA = Math.ceil(floorSpots / Math.max(1, Math.floor(96 / w))) * (l / 12);
+      if (l <= 96) optB = Math.ceil(floorSpots / Math.max(1, Math.floor(96 / l))) * (w / 12);
+      let best = Math.min(optA, optB);
+      if (!Number.isFinite(best)) best = floorSpots * (Math.max(l, w) / 12);
+      return { floorSpots, linearFeet: best };
+    }
+
+    function computeModel(inp) {
+      let totalUnitCount = 0, totalNet = 0, totalTare = 0, totalWt = 0, totalActIn = 0, totalActFt = 0, totalEffFt = 0, totalBulgeFt = 0;
+      let totalSpots = 0, totalLin = 0, nonStackCount = 0, maxDim = 0, overLen = 0, extLen = 0;
+      const dist18 = new Set();
+      const rows = inp.units.map((u, idx) => {
+        const qty = Math.max(1, roundInt(u.qty || 1));
+        const l = Math.max(1, Number(u.lengthIn) || 1);
+        const w = Math.max(1, Number(u.widthIn) || 1);
+        const h = Math.max(1, Number(u.heightIn) || 1);
+        const wt = Math.max(0.1, Number(u.weightLbs) || 1);
+        const stackable = Boolean(u.stackable);
+        const addTare = (inp.tareMode === "all_units" || (inp.tareMode === "pallets_only" && PALLET_TYPES.has(u.type))) ? inp.tarePerUnitLbs : 0;
+        const grossUnit = wt + addTare;
+        const effH = (!stackable && inp.nonStackableCubeRule === "vertical_96") ? Math.max(h, 96) : h;
+        const actFt = (l * w * h / 1728) * qty;
+        const effFt = (l * w * effH / 1728) * qty;
+        const bulgeFt = ((l + 2) * (w + 2) * (h + 2) / 1728) * qty;
+        const rowWt = grossUnit * qty;
+        const rowPcf = effFt > 0 ? rowWt / effFt : 0;
+        const c18 = lookup18(rowPcf).b.cls18;
+        const c25 = lookup2025(rowPcf).t.cls;
+        dist18.add(c18);
+        const lf = calcLinearRow(l, w, h, qty, stackable);
+        maxDim = Math.max(maxDim, l, w, h);
+        if (l >= 96 || w >= 96) overLen += qty;
+        if (l >= 144 || w >= 144) extLen += qty;
+        if (!stackable) nonStackCount += qty;
+        totalUnitCount += qty; totalNet += wt * qty; totalTare += addTare * qty; totalWt += rowWt;
+        totalActIn += l * w * h * qty; totalActFt += actFt; totalEffFt += effFt; totalBulgeFt += bulgeFt;
+        totalSpots += lf.floorSpots; totalLin += lf.linearFeet;
+        return { index: idx, label: u.label, type: u.type, qty, lengthIn: l, widthIn: w, heightIn: h, effectiveHeightIn: effH, grossUnitWeightLbs: grossUnit, stackable, rowEffectiveCubeFt: round2(effFt), rowWeightLbs: round2(rowWt), rowEffectivePcf: round2(rowPcf), rowClass18: c18, rowClass2025: c25, floorSpots: lf.floorSpots, linearFeet: round2(lf.linearFeet) };
+      });
+      let smallSpots = 0, smallMaxL = 0, nonSmallLin = 0;
+      rows.forEach(r => {
+        const mn = Math.min(r.lengthIn, r.widthIn), mx = Math.max(r.lengthIn, r.widthIn);
+        if (mn <= 48 && mx <= 60) { smallSpots += r.floorSpots; smallMaxL = Math.max(smallMaxL, mx); }
+        else nonSmallLin += r.linearFeet;
+      });
+      const packed = nonSmallLin + (smallSpots > 0 ? Math.ceil(smallSpots / 2) * (smallMaxL / 12) : 0);
+      const estLinFt = round2(Math.min(totalLin, packed));
+      const actPcf = totalActFt > 0 ? totalWt / totalActFt : 0;
+      const effPcf = totalEffFt > 0 ? totalWt / totalEffFt : 0;
+      const bulgePcf = totalBulgeFt > 0 ? totalWt / totalBulgeFt : 0;
+      let v96Ft = 0;
+      rows.forEach(r => { const vh = r.stackable ? r.heightIn : Math.max(r.heightIn, 96); v96Ft += (r.lengthIn * r.widthIn * vh / 1728) * r.qty; });
+      const v96Pcf = v96Ft > 0 ? totalWt / v96Ft : 0;
+      const r18 = lookup18(effPcf), r25 = lookup2025(effPcf), b18 = lookup18(bulgePcf), b25 = lookup2025(bulgePcf), v18 = lookup18(v96Pcf), v25 = lookup2025(v96Pcf);
+      const shiftDelta = round2(r25.t.cls - r18.b.cls18);
+      const buf18 = r18.b.minPcf > 0 ? round2(effPcf - r18.b.minPcf) : null;
+      const next18 = r18.idx < NMFC_18.length - 1 ? NMFC_18[r18.idx + 1] : null;
+      const bulgeRe18 = b18.b.cls18 > r18.b.cls18, bulgeRe25 = b25.t.cls > r25.t.cls;
+      const estReclass = bulgeRe18 ? round2(inp.quotedFreightUsd * Math.max(0.08, (b18.b.rateFactor / r18.b.rateFactor) - 1)) : 0;
+      const estNext = next18 ? round2(inp.quotedFreightUsd * Math.max(0.08, (next18.rateFactor / r18.b.rateFactor) - 1)) : 0;
+      const findings = [];
+      let score = 10, sMin = 0, sMax = 0;
+      if (bulgeRe18 || bulgeRe25) {
+        score += 34; sMin += inp.wiInspectionFeeUsd + estReclass; sMax += inp.wiInspectionFeeUsd + Math.max(estReclass, estNext) * 1.25;
+        findings.push({ severity: "high", tag: "HIGH W&I RE-CLASS", title: "Laser Dimensioner +2 in. Overhang Triggers Immediate Re-Class", detail: `Overhang lowers density from ${effPcf.toFixed(2)} to ${bulgePcf.toFixed(2)} PCF, bumping 18-Class ${r18.b.cls18} -> ${b18.b.cls18} (Docket 2025-1: ${r25.t.cls} -> ${b25.t.cls}). Estimated jump: ~$${roundInt(inp.wiInspectionFeeUsd + estReclass)}.` });
+      } else if (buf18 !== null && buf18 < 1.2) {
+        score += 18; sMax += inp.wiInspectionFeeUsd + estNext;
+        findings.push({ severity: "warn", tag: "CLOSE BOUNDARY", title: "Tight Density Margin Above Next Higher Class", detail: `Effective density (${effPcf.toFixed(2)} PCF) is only ${buf18.toFixed(2)} PCF above the ${r18.b.minPcf} PCF boundary.` });
+      } else {
+        findings.push({ severity: "good", tag: "SAFE BUFFER", title: "Solid Density Buffer Against +2 in. Overhang", detail: `Even with +2 inches added to every dimension (${bulgePcf.toFixed(2)} PCF), shipment remains Class ${r18.b.cls18} (18-Class) and Class ${r25.t.cls} (Docket 2025-1).` });
+      }
+      if (nonStackCount > 0) {
+        const jump = v18.b.cls18 > r18.b.cls18 || v25.t.cls > r25.t.cls;
+        score += jump ? 22 : 12; sMin += 150; sMax += 350;
+        findings.push({ severity: "warn", tag: "NON-STACKABLE", title: `${nonStackCount} Non-Stackable Unit${nonStackCount > 1 ? "s" : ""}`, detail: `96-inch vertical-cube preview: ${v96Pcf.toFixed(2)} PCF (Class ${v18.b.cls18} / Docket 2025-1 Class ${v25.t.cls}). Typical flat non-stack fee: $150 to $350.` });
+      }
+      const lfr = estLinFt >= 12 || (totalActFt >= 750 && actPcf < 6);
+      if (lfr) {
+        score += 24; sMin += 250; sMax += 850;
+        findings.push({ severity: "high", tag: "LINEAR FOOT RULE", title: `Linear Foot / Cubic Capacity Rule Triggered (${estLinFt.toFixed(1)} lin ft, ${round2(totalActFt).toFixed(2)} cu ft)`, detail: "12+ linear feet (or 750+ cu ft under 6 PCF) triggers carrier LFR / Capacity Load tariffs. Compare against partial-truckload (PTL)." });
+      } else if (estLinFt >= 10) {
+        score += 10;
+        findings.push({ severity: "warn", tag: "NEAR LFR LIMIT", title: `Approaching 12-Foot LFR Threshold (${estLinFt.toFixed(1)} lin ft)`, detail: "Adding one skid or rotating a pallet lengthwise can trigger carrier Linear Foot Rule penalties." });
+      }
+      if (extLen > 0 || overLen > 0) {
+        score += extLen > 0 ? 22 : 14; sMin += extLen > 0 ? 300 : 125; sMax += extLen > 0 ? 650 : 350;
+        findings.push({ severity: extLen > 0 ? "high" : "warn", tag: extLen > 0 ? "EXTREME LENGTH >=12 FT" : "OVER-LENGTH >=8 FT", title: `Long-Freight Surcharge Exposure (Max: ${maxDim} in.)`, detail: "Units >=96 in. (8 ft) trigger Over-Length accessorials ($125 to $350; $300 to $650+ at 12+ ft)." });
+      }
+      if (dist18.size > 1) {
+        score += 8;
+        findings.push({ severity: "warn", tag: "MIXED-CLASS BOL", title: `Mixed-Density Units Detected (${dist18.size} Distinct Classes)`, detail: "Itemize each handling unit separately on the BOL to prevent NMFC Item 640 highest-class rating." });
+      }
+      score = Math.min(100, Math.max(5, roundInt(score)));
+      return {
+        rows, totalUnitCount, totalWeightLbs: round2(totalWt), totalNetWeightLbs: round2(totalNet), totalAddedTareLbs: round2(totalTare),
+        totalActualCubeIn: roundInt(totalActIn), totalActualCubeFt: round2(totalActFt), totalEffectiveCubeFt: round2(totalEffFt),
+        trailerCubePct: round2((totalActFt / 3800) * 100), actualDensityPcf: round2(actPcf), effectiveDensityPcf: round2(effPcf),
+        bulgeDensityPcf: round2(bulgePcf), vertical96Pcf: round2(v96Pcf), totalFloorSpots: totalSpots, estimatedLinearFeet: estLinFt,
+        lfrTriggered: lfr, nonStackableCount: nonStackCount, standardClass18: r18.b.cls18, standardBracketIndex: r18.idx,
+        standardBracketLabel: r18.b.label, docket2025Class13: r25.t.cls, docket2025Subprovision: r25.t.sub,
+        docketShiftDelta: shiftDelta, docketShiftFlagged: shiftDelta !== 0, bulgeClass18: b18.b.cls18, bulgeClass2025: b25.t.cls,
+        wiRiskScore: score, wiRiskBand: score >= 60 ? "High W&I Audit Risk" : (score >= 30 ? "Moderate Re-Class Risk" : "Low Audit Risk"),
+        wiRiskClass: score >= 60 ? "err" : (score >= 30 ? "warn" : "ok"), estSurchargeMinUsd: roundInt(sMin), estSurchargeMaxUsd: roundInt(sMax),
+        auditFindings: findings
+      };
+    }
+
+    let currentUnits = [];
+    let lastModel = null;
+
+    function buildRows() {
+      const tbody = document.getElementById("unitsBody");
+      tbody.innerHTML = "";
+      currentUnits.forEach((u, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input class="cell w-txt" data-k="label" value="${esc(u.label)}"></td>
+          <td><select class="cell" data-k="type">
+            <option value="pallet" ${u.type==="pallet"?"selected":""}>Pallet</option>
+            <option value="crate" ${u.type==="crate"?"selected":""}>Crate</option>
+            <option value="drum" ${u.type==="drum"?"selected":""}>Drum</option>
+            <option value="carton" ${u.type==="carton"?"selected":""}>Carton</option>
+            <option value="bundle" ${u.type==="bundle"?"selected":""}>Bundle</option>
+          </select></td>
+          <td class="num"><input type="number" class="cell w-num" data-k="qty" min="1" max="500" value="${u.qty}"></td>
+          <td class="num"><input type="number" class="cell w-num" data-k="lengthIn" min="1" max="636" value="${u.lengthIn}"></td>
+          <td class="num"><input type="number" class="cell w-num" data-k="widthIn" min="1" max="102" value="${u.widthIn}"></td>
+          <td class="num"><input type="number" class="cell w-num" data-k="heightIn" min="1" max="110" value="${u.heightIn}"></td>
+          <td class="num"><input type="number" class="cell w-wt" data-k="weightLbs" min="1" max="50000" value="${u.weightLbs}"></td>
+          <td><label style="cursor:pointer;"><input type="checkbox" data-k="stackable" ${u.stackable?"checked":""}> ${u.stackable?"Yes":"No"}</label></td>
+          <td class="num" id="rowStat-${idx}">-</td>
+          <td><button class="btn" data-del="${idx}" style="padding:4px 9px;font-size:11px;" ${currentUnits.length<=1?"disabled":""}>Del</button></td>
+        `;
+        tr.querySelectorAll("[data-k]").forEach(el => {
+          el.addEventListener("input", () => {
+            const k = el.dataset.k;
+            if (k === "stackable") { u[k] = el.checked; el.parentElement.lastChild.textContent = el.checked ? " Yes" : " No"; }
+            else if (k === "label" || k === "type") u[k] = el.value;
+            else u[k] = Number(el.value);
+            render();
+          });
+          el.addEventListener("change", () => {
+            const k = el.dataset.k;
+            if (k === "stackable") { u[k] = el.checked; el.parentElement.lastChild.textContent = el.checked ? " Yes" : " No"; }
+            else if (k === "label" || k === "type") u[k] = el.value;
+            else u[k] = Number(el.value);
+            render();
+          });
+        });
+        tr.querySelector("[data-del]").addEventListener("click", () => {
+          if (currentUnits.length <= 1) return;
+          currentUnits.splice(idx, 1);
+          buildRows();
+          render();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      const m = computeModel({
+        tareMode: document.getElementById("tareMode").value,
+        tarePerUnitLbs: Number(document.getElementById("tareLbs").value) || 0,
+        nonStackableCubeRule: document.getElementById("nonStackRule").value,
+        quotedFreightUsd: Number(document.getElementById("quotedUsd").value) || 0,
+        wiInspectionFeeUsd: Number(document.getElementById("wiFeeUsd").value) || 0,
+        units: currentUnits
+      });
+      lastModel = m;
+      m.rows.forEach((r, idx) => {
+        const cell = document.getElementById(`rowStat-${idx}`);
+        if (cell) cell.textContent = `${r.rowEffectivePcf.toFixed(2)} / Cl ${r.rowClass18}`;
+      });
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi hero-kpi"><div class="kpi-label">18-Class vs. Docket 2025-1</div><div class="kpi-val ${m.docketShiftDelta>0?"err":(m.docketShiftDelta<0?"warn":"ok")}">Cl ${m.standardClass18} | 2025: ${m.docket2025Class13}</div><div class="kpi-sub">${esc(m.docket2025Subprovision)}</div></div>
+        <div class="kpi"><div class="kpi-label">Effective Density</div><div class="kpi-val cyan">${m.effectiveDensityPcf.toFixed(2)} PCF</div><div class="kpi-sub">+2 in. bulge: ${m.bulgeDensityPcf.toFixed(2)} PCF (Cl ${m.bulgeClass18})</div></div>
+        <div class="kpi"><div class="kpi-label">Total Cubic Feet</div><div class="kpi-val">${m.totalEffectiveCubeFt.toFixed(2)} cu ft</div><div class="kpi-sub">${m.trailerCubePct.toFixed(1)}% of 53' trailer cube</div></div>
+        <div class="kpi"><div class="kpi-label">Total Gross Weight</div><div class="kpi-val">${m.totalWeightLbs.toLocaleString("en-US")} lb</div><div class="kpi-sub">${m.totalUnitCount} units (+${m.totalAddedTareLbs} lb tare)</div></div>
+        <div class="kpi"><div class="kpi-label">Linear Feet / LFR</div><div class="kpi-val ${m.lfrTriggered?"err":"ok"}">${m.estimatedLinearFeet.toFixed(1)} ft</div><div class="kpi-sub">${m.totalFloorSpots} floor spots | ${m.lfrTriggered?"12+ ft LFR TRIGGERED":"Under 12 ft LFR"}</div></div>
+        <div class="kpi"><div class="kpi-label">W&amp;I Re-Class Risk</div><div class="kpi-val ${m.wiRiskClass}">${m.wiRiskScore} / 100</div><div class="kpi-sub">${esc(m.wiRiskBand)} ($${m.estSurchargeMinUsd} to $${m.estSurchargeMaxUsd})</div></div>
+      `;
+      const banner = document.getElementById("docketBanner");
+      if (m.docketShiftDelta > 0) {
+        banner.className = "banner shift-up";
+        banner.innerHTML = `<strong>Docket 2025-1 Increase (+${m.docketShiftDelta}):</strong> At ${m.effectiveDensityPcf.toFixed(2)} PCF, legacy 18-Class ${m.standardClass18} shifts UP to Docket 2025-1 Class ${m.docket2025Class13} (${esc(m.docket2025Subprovision)}). Verify carrier tariffs and FAK overrides.`;
+      } else if (m.docketShiftDelta < 0) {
+        banner.className = "banner shift-down";
+        banner.innerHTML = `<strong>Docket 2025-1 Shift (${m.docketShiftDelta}):</strong> At ${m.effectiveDensityPcf.toFixed(2)} PCF, legacy 18-Class ${m.standardClass18} consolidates to Docket 2025-1 Class ${m.docket2025Class13} (${esc(m.docket2025Subprovision)}).`;
+      } else {
+        banner.className = "banner";
+        banner.innerHTML = `<strong>Docket 2025-1 Aligned:</strong> Both the 18-Class standard NMFC table and the July 2025 Docket 2025-1 13-subprovision scale return Class ${m.standardClass18} (${esc(m.docket2025Subprovision)}) at ${m.effectiveDensityPcf.toFixed(2)} PCF.`;
+      }
+      document.getElementById("auditList").innerHTML = m.auditFindings.map(f => `
+        <li class="issue-item ${f.severity}">
+          <span class="badge badge-${f.severity}">${esc(f.tag)}</span>
+          <strong>${esc(f.title)}</strong><br>${esc(f.detail)}
+        </li>
+      `).join("");
+      document.getElementById("jsonPreview").textContent = JSON.stringify(m, null, 2);
+      document.getElementById("refBody").innerHTML = NMFC_18.map((b, idx) => {
+        const d25 = b.minPcf === 9 ? "92.5 (10+) / 100 (<10)" : `Class ${lookup2025(b.minPcf === 0 ? 0.5 : b.minPcf + 0.05).t.cls}`;
+        const shifted = b.minPcf === 9 || lookup2025(b.minPcf === 0 ? 0.5 : b.minPcf + 0.05).t.cls !== b.cls18;
+        return `<tr class="${idx === m.standardBracketIndex ? "active-row" : ""}">
+          <td>${esc(b.label)}</td>
+          <td class="num">Class ${b.cls18}</td>
+          <td class="num">${esc(d25)}</td>
+          <td><span class="badge ${shifted ? "badge-warn" : "badge-good"}">${shifted ? "Shift" : "Aligned"}</span></td>
+          <td>${esc(b.profile)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById("tareMode").value = p.tareMode;
+      document.getElementById("tareLbs").value = p.tarePerUnitLbs;
+      document.getElementById("nonStackRule").value = p.nonStackableCubeRule;
+      document.getElementById("quotedUsd").value = p.quotedFreightUsd;
+      document.getElementById("wiFeeUsd").value = p.wiInspectionFeeUsd;
+      currentUnits = JSON.parse(JSON.stringify(p.units));
+      document.querySelectorAll(".chip[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+      buildRows();
+      render();
+    }
+
+    document.querySelectorAll(".chip[data-preset]").forEach(btn => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
+    ["tareMode", "tareLbs", "nonStackRule", "quotedUsd", "wiFeeUsd"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+    document.getElementById("addUnitBtn").addEventListener("click", () => {
+      currentUnits.push({ label: `Pallet #${currentUnits.length + 1}`, type: "pallet", qty: 1, lengthIn: 48, widthIn: 40, heightIn: 48, weightLbs: 650, stackable: true });
+      buildRows();
+      render();
+    });
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      if (!lastModel) return;
+      navigator.clipboard.writeText(JSON.stringify(lastModel, null, 2));
+      document.getElementById("copyStatus").textContent = "JSON report copied.";
+    });
+    document.getElementById("copySpecBtn").addEventListener("click", () => {
+      if (!lastModel) return;
+      const m = lastModel;
+      const text = [
+        "STRONG TOWER CONSULTING, LLC - LTL FREIGHT DENSITY & NMFC SPEC SHEET",
+        `Effective Density: ${m.effectiveDensityPcf.toFixed(2)} PCF | 18-Class: ${m.standardClass18} | Docket 2025-1: ${m.docket2025Class13} (${m.docket2025Subprovision})`,
+        `Volume: ${m.totalEffectiveCubeFt.toFixed(2)} cu ft | Weight: ${m.totalWeightLbs} lbs | Linear Feet: ${m.estimatedLinearFeet.toFixed(1)} ft (LFR: ${m.lfrTriggered ? "TRIGGERED" : "Clear"})`,
+        `W&I Risk: ${m.wiRiskScore}/100 (${m.wiRiskBand}) | +2 in. Bulge: ${m.bulgeDensityPcf.toFixed(2)} PCF -> Cl ${m.bulgeClass18} / 2025-1 Cl ${m.bulgeClass2025}`,
+        "Reference: https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator"
+      ].join("\n");
+      navigator.clipboard.writeText(text);
+      document.getElementById("copyStatus").textContent = "BOL spec sheet copied.";
+    });
+
+    applyPreset("industrial_mixed");
+  </script>
+</body>
+</html>

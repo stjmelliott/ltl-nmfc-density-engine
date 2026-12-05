@@ -1,0 +1,19 @@
+{
+  "tareMode": "included",
+  "tarePerUnitLbs": 45,
+  "nonStackableCubeRule": "actual",
+  "quotedFreightUsd": 620,
+  "wiInspectionFeeUsd": 50,
+  "units": [
+    {
+      "label": "Boxed Bathroom Fixtures",
+      "type": "pallet",
+      "qty": 2,
+      "lengthIn": 48,
+      "widthIn": 40,
+      "heightIn": 54,
+      "weightLbs": 840,
+      "stackable": true
+    }
+  ]
+}

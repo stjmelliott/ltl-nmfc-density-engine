@@ -1,0 +1,19 @@
+{
+  "tareMode": "pallets_only",
+  "tarePerUnitLbs": 45,
+  "nonStackableCubeRule": "actual",
+  "quotedFreightUsd": 360,
+  "wiInspectionFeeUsd": 45,
+  "units": [
+    {
+      "label": "Machined Steel Hardware",
+      "type": "pallet",
+      "qty": 2,
+      "lengthIn": 48,
+      "widthIn": 40,
+      "heightIn": 34,
+      "weightLbs": 1420,
+      "stackable": true
+    }
+  ]
+}

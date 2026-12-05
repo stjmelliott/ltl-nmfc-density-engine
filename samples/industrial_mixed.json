@@ -1,0 +1,29 @@
+{
+  "tareMode": "included",
+  "tarePerUnitLbs": 45,
+  "nonStackableCubeRule": "actual",
+  "quotedFreightUsd": 485,
+  "wiInspectionFeeUsd": 45,
+  "units": [
+    {
+      "label": "Standard 48x40 Skid",
+      "type": "pallet",
+      "qty": 2,
+      "lengthIn": 48,
+      "widthIn": 40,
+      "heightIn": 52,
+      "weightLbs": 950,
+      "stackable": true
+    },
+    {
+      "label": "Valve Assembly Skid",
+      "type": "pallet",
+      "qty": 1,
+      "lengthIn": 48,
+      "widthIn": 48,
+      "heightIn": 64,
+      "weightLbs": 620,
+      "stackable": false
+    }
+  ]
+}

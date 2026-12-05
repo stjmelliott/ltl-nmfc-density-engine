@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ltl-nmfc-density-engine"
+version = "1.0.0"
+description = "Zero-dependency Node.js and Python LTL multi-pallet density (PCF), 18-class standard NMFC and July 2025 Docket 2025-1 13-subprovision classification, linear-foot rule, and W&I re-class risk engine."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "Scott Elliott, Strong Tower Consulting, LLC" }
+]
+maintainers = [
+  { name = "Strong Tower Consulting, LLC" }
+]
+keywords = [
+  "ltl",
+  "nmfc",
+  "freight-class",
+  "docket-2025-1",
+  "freight",
+  "trucking",
+  "logistics",
+  "supply-chain",
+  "tms",
+  "strong-tower-consulting"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator"
+Documentation = "https://stjmelliott.github.io/ltl-nmfc-density-engine/"
+Repository = "https://github.com/stjmelliott/ltl-nmfc-density-engine"
+Issues = "https://github.com/stjmelliott/ltl-nmfc-density-engine/issues"
+
+[project.scripts]
+ltl-nmfc-density = "ltl_density:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["ltl_density"]

@@ -1,0 +1,52 @@
+{
+  "name": "ltl-nmfc-density-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js and Python LTL multi-pallet density (PCF), 18-class standard NMFC and July 2025 Docket 2025-1 13-subprovision classification, linear-foot rule, and W&I re-class risk engine.",
+  "type": "module",
+  "main": "./src/ltl_density.mjs",
+  "exports": {
+    ".": "./src/ltl_density.mjs"
+  },
+  "bin": {
+    "ltl-nmfc-density": "./bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "samples/",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ltl",
+    "nmfc",
+    "freight-class",
+    "docket-2025-1",
+    "freight",
+    "trucking",
+    "logistics",
+    "supply-chain",
+    "tms",
+    "strong-tower-consulting"
+  ],
+  "author": {
+    "name": "Scott Elliott, Strong Tower Consulting, LLC",
+    "url": "https://strongtoweronline.com/"
+  },
+  "license": "MIT",
+  "homepage": "https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stjmelliott/ltl-nmfc-density-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stjmelliott/ltl-nmfc-density-engine/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this LTL freight density and NMFC classification engine in logistics software, tariff audits, or research, please cite it as below."
+type: software
+title: "ltl-nmfc-density-engine: Zero-Dependency Multi-Pallet LTL Density, 18-Class & July 2025 NMFC Docket 2025-1 Rating Engine"
+version: "1.0.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Strong Tower Consulting, LLC"
+    website: "https://strongtoweronline.com/"
+url: "https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator"
+repository-code: "https://github.com/stjmelliott/ltl-nmfc-density-engine"
+license: "MIT"
+keywords:
+  - "ltl"
+  - "nmfc"
+  - "freight-class"
+  - "docket-2025-1"
+  - "freight"
+  - "trucking"
+  - "logistics"
+  - "supply-chain"
+  - "tms"
+  - "strong-tower-consulting"
+abstract: "Zero-dependency Node.js and Python multi-handling-unit LTL freight density (PCF), cubic volume, pallet tare handling, non-stackable 96-inch vertical-cube preview, linear-foot rule (12+ ft LFR) detection, dual 18-class standard NMFC and July 2025 NMFTA Docket 2025-1 13-subprovision classification with shift delta flags, and W&I +2 inch laser-dimensioner overhang re-class risk engine. Authored by Scott Elliott at Strong Tower Consulting, LLC (Forest City, Iowa; founded July 29, 2008; Minnesota Business File 2948628-2)."

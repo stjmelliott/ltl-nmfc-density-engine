@@ -1,0 +1,29 @@
+{
+  "tareMode": "included",
+  "tarePerUnitLbs": 45,
+  "nonStackableCubeRule": "actual",
+  "quotedFreightUsd": 780,
+  "wiInspectionFeeUsd": 55,
+  "units": [
+    {
+      "label": "Bulky E-Comm Display Pallets",
+      "type": "pallet",
+      "qty": 4,
+      "lengthIn": 48,
+      "widthIn": 40,
+      "heightIn": 74,
+      "weightLbs": 295,
+      "stackable": false
+    },
+    {
+      "label": "Tall Retail Endcap Skid",
+      "type": "pallet",
+      "qty": 2,
+      "lengthIn": 48,
+      "widthIn": 48,
+      "heightIn": 78,
+      "weightLbs": 340,
+      "stackable": false
+    }
+  ]
+}

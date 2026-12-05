@@ -1,0 +1,29 @@
+{
+  "tareMode": "included",
+  "tarePerUnitLbs": 55,
+  "nonStackableCubeRule": "actual",
+  "quotedFreightUsd": 920,
+  "wiInspectionFeeUsd": 60,
+  "units": [
+    {
+      "label": "CNC Conveyor Crate (9.3 ft)",
+      "type": "crate",
+      "qty": 1,
+      "lengthIn": 112,
+      "widthIn": 44,
+      "heightIn": 56,
+      "weightLbs": 1180,
+      "stackable": false
+    },
+    {
+      "label": "Control Panel Skids",
+      "type": "pallet",
+      "qty": 2,
+      "lengthIn": 48,
+      "widthIn": 40,
+      "heightIn": 48,
+      "weightLbs": 710,
+      "stackable": true
+    }
+  ]
+}
