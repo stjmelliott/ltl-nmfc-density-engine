@@ -3,6 +3,7 @@ WORKDIR /build
 COPY package.json LICENSE README.md ./
 COPY src ./src
 COPY bin ./bin
+COPY samples ./samples
 COPY tests ./tests
 RUN node --test
 
