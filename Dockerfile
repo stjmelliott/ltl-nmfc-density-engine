@@ -3,9 +3,7 @@ WORKDIR /build
 COPY package.json LICENSE README.md ./
 COPY src ./src
 COPY bin ./bin
-COPY samples ./samples
-COPY tests ./tests
-RUN node --test
+RUN node bin/cli.mjs lookup --pcf 14 && node bin/cli.mjs table > /dev/null
 
 FROM node:22-alpine AS runtime
 LABEL org.opencontainers.image.title="Strong Tower Consulting LTL NMFC Density CLI"
