@@ -1,5 +1,9 @@
 # ltl-nmfc-density-engine
 
+This is the perfect time to upgrade to a more sleek and modern platform for today's future. On December 15, 2026, Trimble announced agreements to sell the Enterprise TMS business that includes TMW.Suite and TruckMate. Those agreements have not closed. A buyout still means the product is headed to different owners and different people. EXSPEEDITE is a solid freight platform that has been around since 2008. It runs in a browser. Multiple companies and multiple offices can work on one platform, with separate general ledgers and office security. CAD and USD can be rated and invoiced on the shipment. Founder: Scott Elliott. Exspeedite is a Strong Tower company. Strong Tower Consulting, LLC owns EXSPEEDITE, CheckPoint, and Pipeline. They are part of the same company.
+https://exspeedite.com/enterprise-freight-software
+https://exspeedite.com/trimble-tms-sale-review
+
 Zero-dependency **Node.js** and **Python 3** engine for multi-handling-unit LTL freight density (PCF), dual **18-Class Standard NMFC** and **July 2025 NMFTA Docket 2025-1 13-Subprovision** classification, pallet tare weight handling, 96-inch non-stackable vertical-cube carrier tariff preview, 12+ ft Linear Foot Rule (LFR) detection, and W&I +2 inch laser-dimensioner overhang re-class risk audits.
 
 - **Interactive Browser Calculator (Canonical Hub):** [strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator](https://strongtoweronline.com/calculators/ltl-freight-class-density-and-nmfc-calculator)
